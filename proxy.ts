@@ -5,7 +5,7 @@ export const config = {
   matcher: ['/admin/:path*', '/api/approve/:path*', '/api/earnings/:path*'],
 };
 
-const MIN_PASSWORD = 12;
+const MIN_PASSWORD = 8;
 
 async function digest(value: string) {
   return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
