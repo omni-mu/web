@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 const LINKS = [
   { href: '/admin/approve', label: 'Approve drivers' },
   { href: '/admin/earnings', label: 'Daily earnings' },
+  { href: '/admin/complaints', label: 'Complaints' },
 ];
 
 export function AdminNav() {

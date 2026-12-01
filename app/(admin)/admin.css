@@ -280,3 +280,13 @@ button.wide { width: 100%; justify-content: center; margin-top: 12px; }
   .icons svg { transition: opacity 150ms linear; transform: none; filter: none; }
   .i-spin { animation-duration: 1.6s; }
 }
+
+/* Complaints list */
+.card.table { max-width: 960px; }
+.scroll { overflow-x: auto; }
+.card.table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.card.table th, .card.table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgb(0 0 0 / 0.08); vertical-align: top; }
+.card.table th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.card.table tr.late td { color: #b00020; font-weight: 500; }
+.card.table .lede { max-width: none; }
+.card.table .lede a { color: inherit; text-decoration: underline; }
