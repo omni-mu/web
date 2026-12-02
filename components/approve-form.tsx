@@ -2,13 +2,15 @@
 
 import { FormEvent, useRef, useState } from 'react';
 import { postJson } from '@/lib/post-json';
-import { AlertIcon, ArrowIcon, CheckIcon, SpinnerIcon } from './icons';
+import { ui } from '@/lib/ui';
+import { AlertIcon, CheckIcon } from './icons';
 
 export type Approval = { email: string; approvedAt: string };
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 const formatTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const icon = 'mt-0.5 size-4 shrink-0 fill-none stroke-current stroke-2';
 
 export function ApproveForm({ onApproved }: { onApproved: (approval: Approval) => void }) {
   const [email, setEmail] = useState('');
@@ -22,9 +24,7 @@ export function ApproveForm({ onApproved }: { onApproved: (approval: Approval) =
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setStatus('loading');
-
     const result = await postJson<{ email: string }>('/api/approve', { email });
-
     if (result.ok) {
       setStatus('success');
       setMessage(result.data.email);
@@ -34,19 +34,15 @@ export function ApproveForm({ onApproved }: { onApproved: (approval: Approval) =
       setStatus('error');
       setMessage(result.error);
     }
-
     inputRef.current?.focus();
   }
 
-  function handleChange(value: string) {
-    setEmail(value);
-    if (!isLoading) setStatus('idle');
-  }
-
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="field" data-invalid={hasError}>
+    <form onSubmit={handleSubmit} className="space-y-3">
+      <label htmlFor="driver-email" className={ui.label}>Driver email</label>
+      <div className="flex flex-col gap-3 sm:flex-row">
         <input
+          id="driver-email"
           ref={inputRef}
           type="email"
           inputMode="email"
@@ -55,33 +51,28 @@ export function ApproveForm({ onApproved }: { onApproved: (approval: Approval) =
           spellCheck={false}
           autoFocus
           required
-          aria-label="Driver email"
           aria-invalid={hasError}
           aria-describedby="feedback"
           placeholder="driver@example.com"
+          className={ui.input}
           value={email}
-          onChange={event => handleChange(event.target.value)}
+          onChange={event => {
+            setEmail(event.target.value);
+            if (!isLoading) setStatus('idle');
+          }}
         />
-        <button type="submit" disabled={isLoading} data-state={status}>
-          <span>{isLoading ? 'Approving' : 'Approve'}</span>
-          <span className="icons">
-            <ArrowIcon className="i-arrow" />
-            <SpinnerIcon className="i-spin" />
-            <CheckIcon className="i-check" />
-          </span>
-        </button>
+        <button type="submit" disabled={isLoading} className={`${ui.button} h-11 shrink-0`}>{isLoading ? 'Approving…' : 'Approve'}</button>
       </div>
-
-      <div id="feedback" className="feedback" role="status" aria-live="polite">
+      <div id="feedback" role="status" aria-live="polite" className="min-h-6">
         {status === 'success' && (
-          <p className="ok">
-            <CheckIcon />
+          <p className={ui.ok}>
+            <CheckIcon className={icon} />
             <span><strong>{message}</strong> is verified and can go online.</span>
           </p>
         )}
         {hasError && (
-          <p className="err" key={message}>
-            <AlertIcon />
+          <p className={ui.error}>
+            <AlertIcon className={icon} />
             <span>{message}</span>
           </p>
         )}

@@ -2,39 +2,24 @@
 
 import { useState } from 'react';
 import { Approval, ApproveForm } from '@/components/approve-form';
+import { PageHeader } from '@/components/page-header';
 import { RecentApprovals } from '@/components/recent-approvals';
+import { ui } from '@/lib/ui';
 
 const MAX_RECENT = 5;
 
-export default function Home() {
+export default function ApprovePage() {
   const [approvals, setApprovals] = useState<Approval[]>([]);
-
-  const addApproval = (approval: Approval) =>
-    setApprovals(current => [approval, ...current].slice(0, MAX_RECENT));
 
   return (
     <>
-      <main>
-        <section className="card" aria-labelledby="title">
-          <header className="brand">
-            <img src="/logo.svg" alt="Omni Captain" width={48} height={48} />
-            <span>Captain Admin</span>
-          </header>
-
-          <h1 id="title">Approve a driver</h1>
-          <p className="lede">
-            Enter the email they signed up with. Their account is verified the moment you approve.
-          </p>
-
-          <ApproveForm onApproved={addApproval} />
-          <RecentApprovals approvals={approvals} />
-        </section>
-      </main>
-
-      <footer className="band">
-        <span>Omni</span>
-        <b>Captain</b>
-      </footer>
+      <PageHeader title="Approve drivers">
+        Enter the email a driver signed up with. Their account is verified the moment you approve.
+      </PageHeader>
+      <section className={`${ui.panel} max-w-xl`} aria-label="Approve a driver">
+        <ApproveForm onApproved={a => setApprovals(current => [a, ...current].slice(0, MAX_RECENT))} />
+        <RecentApprovals approvals={approvals} />
+      </section>
     </>
   );
 }

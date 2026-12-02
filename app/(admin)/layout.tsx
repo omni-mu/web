@@ -1,12 +1,12 @@
 import './admin.css';
 import { DM_Sans } from 'next/font/google';
-import { AdminNav } from '@/components/admin-nav';
+import { AdminShell } from '@/components/admin-shell';
 
 const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '700'], display: 'swap' });
 
 export const metadata = {
-  title: 'Captain Admin',
-  description: 'Verify Omni Captain drivers and publish their daily earnings.',
+  title: 'Omni Admin',
+  description: 'Approve drivers, publish earnings, answer complaints and settle deliveries.',
   icons: { icon: '/logo.svg' },
   robots: { index: false, follow: false },
 };
@@ -17,8 +17,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="en">
       <body className={dmSans.className}>
-        <AdminNav />
-        {children}
+        <AdminShell>{children}</AdminShell>
       </body>
     </html>
   );

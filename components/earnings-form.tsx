@@ -3,10 +3,13 @@
 import { FormEvent, useState } from 'react';
 import { SkippedEntry, todayInIndia } from '@/lib/earnings-input';
 import { postJson } from '@/lib/post-json';
-import { AlertIcon, ArrowIcon, CheckIcon, SpinnerIcon } from './icons';
+import { ui } from '@/lib/ui';
+import { AlertIcon, CheckIcon } from './icons';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 type Published = { date: string; saved: number; skipped: SkippedEntry[] };
+
+const icon = 'mt-0.5 size-4 shrink-0 fill-none stroke-current stroke-2';
 
 const formatDate = (date: string) =>
   new Date(`${date}T00:00:00`).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
@@ -42,13 +45,15 @@ export function EarningsForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="field">
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label htmlFor="earnings-date" className={ui.label}>Day</label>
         <input
+          id="earnings-date"
           type="date"
           required
           max={todayInIndia()}
-          aria-label="Earnings date"
+          className={`${ui.input} sm:w-56`}
           value={date}
           onChange={event => {
             setDate(event.target.value);
@@ -57,16 +62,18 @@ export function EarningsForm() {
         />
       </div>
 
-      <div className="control" data-invalid={hasError}>
+      <div>
+        <label htmlFor="earnings-entries" className={ui.label}>Earnings, one driver per line</label>
         <textarea
+          id="earnings-entries"
           required
-          rows={8}
+          rows={9}
           spellCheck={false}
           autoCapitalize="none"
-          aria-label="Driver earnings, one per line"
           aria-invalid={hasError}
           aria-describedby="feedback"
           placeholder={'driver@example.com, 1250\nanother@example.com, 980.50'}
+          className={ui.textarea}
           value={entries}
           onChange={event => {
             setEntries(event.target.value);
@@ -75,20 +82,15 @@ export function EarningsForm() {
         />
       </div>
 
-      <button type="submit" className="wide" disabled={isLoading} data-state={status}>
-        <span>{isLoading ? 'Publishing' : 'Publish leaderboard'}</span>
-        <span className="icons">
-          <ArrowIcon className="i-arrow" />
-          <SpinnerIcon className="i-spin" />
-          <CheckIcon className="i-check" />
-        </span>
+      <button type="submit" disabled={isLoading} className={`${ui.button} h-11`}>
+        {isLoading ? 'Publishing…' : 'Publish leaderboard'}
       </button>
 
-      <div id="feedback" className="feedback" role="status" aria-live="polite">
+      <div id="feedback" role="status" aria-live="polite" className="min-h-6">
         {status === 'success' && published && (
           <>
-            <p className="ok">
-              <CheckIcon />
+            <p className={ui.ok}>
+              <CheckIcon className={icon} />
               <span>
                 <strong>{published.saved}</strong> {published.saved === 1 ? 'driver' : 'drivers'} saved for{' '}
                 <strong>{formatDate(published.date)}</strong>. The leaderboard is updated.
@@ -98,8 +100,8 @@ export function EarningsForm() {
           </>
         )}
         {hasError && (
-          <p className="err" key={error}>
-            <AlertIcon />
+          <p className={ui.error} key={error}>
+            <AlertIcon className={icon} />
             <span>{error}</span>
           </p>
         )}
@@ -110,13 +112,13 @@ export function EarningsForm() {
 
 function SkippedList({ skipped }: { skipped: SkippedEntry[] }) {
   return (
-    <div className="recent">
-      <h2>Skipped ({skipped.length})</h2>
-      <ul>
+    <div className="mt-4 border-t border-line pt-4">
+      <h2 className="mb-2 text-sm font-semibold text-muted">Skipped ({skipped.length})</h2>
+      <ul className="divide-y divide-line">
         {skipped.map(({ label, reason }) => (
-          <li key={`${label}-${reason}`}>
-            <span className="email">{label}</span>
-            <span className="reason">{reason}</span>
+          <li key={`${label}-${reason}`} className="flex flex-col justify-between gap-1 py-2 text-sm sm:flex-row sm:gap-4">
+            <span className="min-w-0 truncate">{label}</span>
+            <span className="text-muted sm:text-right">{reason}</span>
           </li>
         ))}
       </ul>

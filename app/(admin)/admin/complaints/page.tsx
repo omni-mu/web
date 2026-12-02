@@ -1,4 +1,6 @@
+import { PageHeader, Stat } from '@/components/page-header';
 import { recentComplaints } from '@/lib/complaints';
+import { ui } from '@/lib/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,12 +14,9 @@ export default async function ComplaintsPage() {
     complaints = await recentComplaints();
   } catch {
     return (
-      <main>
-        <section className="card wide" aria-labelledby="title">
-          <h1 id="title">Delivery complaints</h1>
-          <p className="lede">The complaints could not be loaded. Try again in a minute.</p>
-        </section>
-      </main>
+      <>
+        <PageHeader title="Complaints">The complaints could not be loaded. Try again in a minute.</PageHeader>
+      </>
     );
   }
   const open = complaints.filter(c => c.open);
@@ -25,62 +24,58 @@ export default async function ComplaintsPage() {
 
   return (
     <>
-      <main>
-        <section className="card table" aria-labelledby="title">
-          <header className="brand">
-            <img src="/logo.svg" alt="Omni Captain" width={48} height={48} />
-            <span>Captain Admin</span>
-          </header>
+      <PageHeader
+        title="Complaints"
+        actions={<a href={DESK} className={ui.buttonGhost}>Open complaints desk</a>}
+      >
+        Complaints that buyer apps send us about deliveries. To answer one, use the complaints desk.
+      </PageHeader>
 
-          <h1 id="title">Delivery complaints</h1>
-          <p className="lede">
-            {open.length === 0
-              ? 'No open complaints.'
-              : `${open.length} open${overdue.length ? `, ${overdue.length} past the time the buyer app expects an answer` : ''}.`}{' '}
-            To answer one, open the <a href={DESK}>complaints desk</a>.
-          </p>
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <Stat label="Open" value={String(open.length)} />
+        <Stat label="Past the answer time" value={String(overdue.length)} tone={overdue.length ? 'warn' : undefined} />
+        <Stat label="Resolved or closed" value={String(complaints.length - open.length)} />
+      </div>
 
-          {complaints.length > 0 && (
-            <div className="scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Received</th>
-                    <th>Buyer app</th>
-                    <th>Order</th>
-                    <th>Category</th>
-                    <th>Status</th>
-                    <th>Answer by</th>
+      <section className={`${ui.panel} p-0 sm:p-0`} aria-label="Complaints">
+        {complaints.length === 0 ? (
+          <p className="p-6 text-muted">No complaints yet.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead className="border-b border-line">
+                <tr>
+                  <th className={ui.th}>Received</th>
+                  <th className={ui.th}>Buyer app</th>
+                  <th className={ui.th}>Order</th>
+                  <th className={ui.th}>Category</th>
+                  <th className={ui.th}>Status</th>
+                  <th className={ui.th}>Answer by</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {complaints.map((c, i) => (
+                  <tr key={i} className={c.overdue ? 'bg-danger/5 text-danger' : undefined}>
+                    <td className={ui.td}>{when(c.receivedAt)}</td>
+                    <td className={`${ui.td} break-all`}>{c.buyer}</td>
+                    <td className={`${ui.td} break-all`}>{c.orderId ?? '—'}</td>
+                    <td className={ui.td}>{c.category || '—'}</td>
+                    <td className={ui.td}>
+                      <span className="rounded-full bg-canvas px-2.5 py-1 text-xs font-semibold text-ink">
+                        {c.status}{c.level === 'GRIEVANCE' ? ' · grievance' : ''}
+                      </span>
+                    </td>
+                    <td className={`${ui.td} whitespace-nowrap`}>
+                      {c.open ? when(c.resolveBy) : '—'}
+                      {c.overdue ? ' · overdue' : ''}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {complaints.map((c, i) => (
-                    <tr key={i} className={c.overdue ? 'late' : undefined}>
-                      <td>{when(c.receivedAt)}</td>
-                      <td>{c.buyer}</td>
-                      <td>{c.orderId ?? '—'}</td>
-                      <td>{c.category || '—'}</td>
-                      <td>
-                        {c.status}
-                        {c.level === 'GRIEVANCE' ? ' (grievance)' : ''}
-                      </td>
-                      <td>
-                        {c.open ? when(c.resolveBy) : '—'}
-                        {c.overdue ? ' — overdue' : ''}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      </main>
-
-      <footer className="band">
-        <span>Omni</span>
-        <b>Captain</b>
-      </footer>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </>
   );
 }
