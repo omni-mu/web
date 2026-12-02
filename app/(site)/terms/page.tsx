@@ -77,12 +77,12 @@ export default function TermsPage() {
           <p>
             Welcome to <strong>Omni</strong>. These Terms of Service (&quot;<strong>Terms</strong>&quot;) constitute a legally binding agreement
             between you (whether as a passenger, customer, consignor, recipient, or driver partner, hereinafter referred to as &quot;<strong>User</strong>&quot;,
-            &quot;<strong>Captain</strong>&quot;, &quot;<strong>you</strong>&quot;, or &quot;<strong>your</strong>&quot;) and <strong>Omni Technologies Private Limited</strong>
+            &quot;<strong>Captain</strong>&quot;, &quot;<strong>you</strong>&quot;, or &quot;<strong>your</strong>&quot;) and <strong>Vitafusion Technologies LLP</strong>, which runs Omni
             (&quot;<strong>Omni</strong>&quot;, &quot;<strong>Company</strong>&quot;, &quot;<strong>we</strong>&quot;, &quot;<strong>us</strong>&quot;, or &quot;<strong>our</strong>&quot;).
           </p>
           <p>
             These Terms govern your access to and use of the Omni mobile applications (including the <em>Omni Customer App</em> and the <em>Omni Captain App</em>),
-            our website situated at <code>https://omnimu.vercel.app</code>, APIs, call centers, and associated online products and services
+            our website at <code>https://www.omnimu.in</code>, APIs, call centers, and associated online products and services
             (collectively, the &quot;<strong>Platform</strong>&quot;).
           </p>
           <div className="legal-callout">
@@ -353,7 +353,7 @@ export default function TermsPage() {
           <h2>12. Intellectual Property Rights</h2>
           <p>
             All intellectual property rights in and to the Omni Platform, including software code, graphic marks, logos, icons, user interfaces, routing
-            optimization algorithms, and compilation of data, are the exclusive property of Omni Technologies Private Limited.
+            optimization algorithms, and compilation of data, are the exclusive property of Vitafusion Technologies LLP.
           </p>
           <p>
             Subject to your compliance with these Terms, Omni grants you a limited, non-exclusive, non-transferable, revocable license to download and use the
@@ -424,10 +424,10 @@ export default function TermsPage() {
           </p>
           <div className="legal-callout">
             <p>
-              <strong>Grievance Officer:</strong> Legal & Compliance Officer<br />
-              <strong>Company:</strong> Omni Technologies Private Limited<br />
-              <strong>Address:</strong> Residency Road, Ashok Nagar, Bengaluru, Karnataka 560025, India<br />
-              <strong>Email:</strong> <code>grievance@omnimu.vercel.app</code> | <code>support@omnimu.vercel.app</code><br />
+              <strong>Grievance Officer:</strong> Usman Basha<br />
+              <strong>Company:</strong> Vitafusion Technologies LLP (GSTIN 29ABBFV3822D1ZA)<br />
+              <strong>Address:</strong> No. 7, 6th Cross, Vinayakanagar, J.P. Nagar, Puttenahalli, Bengaluru, Karnataka 560078, India<br />
+              <strong>Phone:</strong> <a href="tel:+919008894662">9008894662</a> | <strong>Email:</strong> <a href="mailto:officialcodelyt@gmail.com">officialcodelyt@gmail.com</a><br />
               <strong>Response Time:</strong> Acknowledgment within 48 hours; resolution within 30 days of receipt of grievance.
             </p>
           </div>
@@ -466,7 +466,7 @@ export default function TermsPage() {
           <Link href="/">Home</Link>
           <Link href="/terms">Terms of Service</Link>
         </div>
-        <small>© {new Date().getFullYear()} Omni Technologies Private Limited. All rights reserved.</small>
+        <small>© {new Date().getFullYear()} Vitafusion Technologies LLP. All rights reserved.</small>
       </footer>
     </>
   );

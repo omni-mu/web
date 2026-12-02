@@ -68,7 +68,7 @@ export default function DeliveryPolicyPage() {
         <section id="service" className="legal-section">
           <h2>1. The service</h2>
           <p>
-            Omni Technologies Private Limited (&quot;Omni&quot;) provides point-to-point hyperlocal delivery of parcels and food by independent
+            Vitafusion Technologies LLP, which runs Omni (&quot;Omni&quot;, GSTIN 29ABBFV3822D1ZA), provides point-to-point hyperlocal delivery of parcels and food by independent
             riders on two-wheelers. A delivery is requested by a buyer app on the Open Network for Digital Commerce (ONDC), or through an Omni app,
             and carried out from the pickup address to the drop address.
           </p>
@@ -180,7 +180,7 @@ export default function DeliveryPolicyPage() {
               <strong>Customer support:</strong> <a href={`tel:+91${SUPPORT_PHONE}`}>{SUPPORT_PHONE}</a> · <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
             </p>
             <p>
-              <strong>Grievance Officer:</strong> Usman Basha, Omni Technologies Private Limited, Bengaluru, Karnataka ·{' '}
+              <strong>Grievance Officer:</strong> Usman Basha, Vitafusion Technologies LLP, No. 7, 6th Cross, Vinayakanagar, J.P. Nagar, Puttenahalli, Bengaluru, Karnataka 560078 ·{' '}
               <a href={`tel:+91${SUPPORT_PHONE}`}>{SUPPORT_PHONE}</a> · <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
             </p>
           </div>
@@ -216,7 +216,7 @@ export default function DeliveryPolicyPage() {
           <Link href="/terms">Terms of Service</Link>
           <Link href="/delivery-policy">Delivery policy</Link>
         </div>
-        <small>© {new Date().getFullYear()} Omni Technologies Private Limited. All rights reserved.</small>
+        <small>© {new Date().getFullYear()} Vitafusion Technologies LLP. All rights reserved.</small>
       </footer>
     </>
   );
