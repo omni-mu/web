@@ -6,7 +6,6 @@ import { CaretRight, Check, CheckCircle, UserCheck, WarningCircle, X } from '@ph
 import { postJson } from '@/lib/post-json';
 import { ui } from '@/lib/ui';
 import type { PendingDriver } from '@/lib/drivers';
-import { ApproveForm } from './approve-form';
 import { DriverDetailsPanel } from './driver-details';
 import { SearchBox } from './search-box';
 
@@ -197,16 +196,6 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
           ))}
         </ul>
       )}
-
-      <details className={`${ui.panel} group`}>
-        <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-          <CaretRight size={18} aria-hidden="true" className="transition group-open:rotate-90" />
-          Approve by email instead
-        </summary>
-        <div className="mt-4 max-w-xl">
-          <ApproveForm onApproved={() => router.refresh()} />
-        </div>
-      </details>
     </div>
   );
 }
