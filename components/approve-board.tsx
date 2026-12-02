@@ -7,9 +7,12 @@ import { postJson } from '@/lib/post-json';
 import { ui } from '@/lib/ui';
 import type { PendingDriver } from '@/lib/drivers';
 import { DriverDetailsPanel } from './driver-details';
+import { Pager } from './pager';
 import { SearchBox } from './search-box';
 
 type Tab = 'ready' | 'incomplete' | 'recent';
+
+const PAGE = 20;
 
 const ago = (iso: string) => {
   const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -40,6 +43,7 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [confirm, setConfirm] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -51,6 +55,10 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
     const q = query.trim().toLowerCase();
     return q ? list.filter(d => `${d.name} ${d.email} ${d.phone} ${d.plate}`.toLowerCase().includes(q)) : list;
   }, [list, query]);
+
+  const pageCount = Math.max(1, Math.ceil(shown.length / PAGE));
+  if (page > pageCount) setPage(pageCount);
+  const rows = shown.slice((page - 1) * PAGE, page * PAGE);
 
   // A second click within a few seconds confirms, so one slip never makes a driver live.
   function arm(key: string) {
@@ -80,7 +88,7 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
       if (!next.delete(id)) next.add(id);
       return next;
     });
-  const allShownSelected = shown.length > 0 && shown.every(d => selected.has(d.id));
+  const allShownSelected = rows.length > 0 && rows.every(d => selected.has(d.id));
 
   const tabs: { id: Tab; label: string; n: number }[] = [
     { id: 'ready', label: 'Ready to review', n: ready.length },
@@ -97,7 +105,7 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
             role="tab"
             type="button"
             aria-selected={tab === t.id}
-            onClick={() => { setTab(t.id); setSelected(new Set()); setConfirm(null); }}
+            onClick={() => { setTab(t.id); setSelected(new Set()); setConfirm(null); setPage(1); setOpen(null); }}
             className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition ${tab === t.id ? 'bg-brand text-white' : 'text-muted hover:bg-canvas'}`}
           >
             {t.label}
@@ -107,13 +115,13 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search name, email, phone or plate" />
-        {tab === 'ready' && shown.length > 0 && (
+        <SearchBox value={query} onChange={q => { setQuery(q); setPage(1); }} placeholder="Search name, email, phone or plate" />
+        {tab === 'ready' && rows.length > 0 && (
           <>
             <label className="flex items-center gap-2 text-sm text-muted">
               <input type="checkbox" className="size-4 accent-brand" checked={allShownSelected}
-                onChange={() => setSelected(allShownSelected ? new Set() : new Set(shown.map(d => d.id)))} />
-              Select all
+                onChange={() => setSelected(allShownSelected ? new Set() : new Set(rows.map(d => d.id)))} />
+              Select this page
             </label>
             {selected.size > 0 && (
               <button
@@ -145,7 +153,7 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
         </p>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-          {shown.map(d => (
+          {rows.map(d => (
             <li key={d.id} className="px-4 py-4 sm:px-5">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
               {tab === 'ready' && (
@@ -196,6 +204,8 @@ export function ApproveBoard({ review, recent }: { review: PendingDriver[]; rece
           ))}
         </ul>
       )}
+
+      <Pager page={page} pageSize={PAGE} total={shown.length} onPage={p => { setPage(p); setSelected(new Set()); setOpen(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
     </div>
   );
 }

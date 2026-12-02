@@ -7,10 +7,12 @@ import { parseEarningsLines } from '@/lib/earnings-input';
 import { postJson } from '@/lib/post-json';
 import { ui } from '@/lib/ui';
 import type { SheetRow } from '@/lib/drivers';
+import { Pager } from './pager';
 import { SearchBox } from './search-box';
 
 type Filter = 'all' | 'changed' | 'empty';
 
+const PAGE = 25;
 const AMOUNT = /^\d+(\.\d{1,2})?$/;
 const fmt = (n: number | null) => (n === null ? '' : String(n));
 const money = (n: number) => n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -27,6 +29,7 @@ export function EarningsBoard({ date, today, drivers }: { date: string; today: s
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [paste, setPaste] = useState('');
   const [pasteNote, setPasteNote] = useState<string[]>([]);
+  const [page, setPage] = useState(1);
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
 
   const clean = (v: string) => v.replace(/[₹,\s]/g, '');
@@ -49,6 +52,10 @@ export function EarningsBoard({ date, today, drivers }: { date: string; today: s
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drivers, query, filter, values, saved]);
+
+  const rows = shown.slice((page - 1) * PAGE, page * PAGE);
+  const pageCount = Math.max(1, Math.ceil(shown.length / PAGE));
+  if (page > pageCount) setPage(pageCount);
 
   const go = (to: string) => router.push(`/admin/earnings?date=${to}`);
 
@@ -87,7 +94,15 @@ export function EarningsBoard({ date, today, drivers }: { date: string; today: s
 
   function focusNext(id: string) {
     const i = shown.findIndex(d => d.id === id);
-    inputs.current[shown[i + 1]?.id ?? '']?.focus();
+    const next = shown[i + 1];
+    if (!next) return;
+    if (i + 1 >= page * PAGE) {
+      // Past the last row of the page: move on to the next page and start at its first row.
+      setPage(page + 1);
+      setTimeout(() => inputs.current[next.id]?.focus(), 50);
+    } else {
+      inputs.current[next.id]?.focus();
+    }
   }
 
   return (
@@ -125,10 +140,10 @@ export function EarningsBoard({ date, today, drivers }: { date: string; today: s
       </details>
 
       <div className="flex flex-wrap items-center gap-3">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search name or email" />
+        <SearchBox value={query} onChange={q => { setQuery(q); setPage(1); }} placeholder="Search name or email" />
         <div role="group" aria-label="Show" className="flex gap-1 rounded-full border border-line bg-white p-1">
           {([['all', 'All'], ['changed', 'Changed'], ['empty', 'No amount']] as [Filter, string][]).map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => { setFilter(id); setPage(1); }}
               className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${filter === id ? 'bg-brand text-white' : 'text-muted hover:bg-canvas'}`}>{label}</button>
           ))}
         </div>
@@ -140,7 +155,7 @@ export function EarningsBoard({ date, today, drivers }: { date: string; today: s
         <p className={`${ui.panel} text-muted`}>No drivers match.</p>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-          {shown.map(d => (
+          {rows.map(d => (
             <li key={d.id} className={`flex items-center gap-4 px-4 py-3 sm:px-5 ${changed(d.id) ? 'bg-accent/10' : ''}`}>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{d.name}</p>
@@ -166,6 +181,8 @@ export function EarningsBoard({ date, today, drivers }: { date: string; today: s
           ))}
         </ul>
       )}
+
+      <Pager page={page} pageSize={PAGE} total={shown.length} onPage={setPage} />
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:left-64">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 sm:px-4">

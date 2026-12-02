@@ -1,6 +1,7 @@
 import { pool } from './db';
 
 export type Complaint = {
+  ref: string;
   buyer: string;
   orderId: string | null;
   category: string;
@@ -25,7 +26,7 @@ export function dueAt(received: Date, expected: unknown): Date | null {
 
 export async function recentComplaints(): Promise<Complaint[]> {
   const { rows } = await pool.query(
-    `SELECT i.bap_id, o.order_id, i.category, i.status, i.level, i.created_at, i.document
+    `SELECT i.ref::text AS ref, i.bap_id, o.order_id, i.category, i.status, i.level, i.created_at, i.document
      FROM igm_issues i LEFT JOIN logistics_orders o ON o.id = i.order_id
      ORDER BY (i.status IN ('CLOSED', 'RESOLVED')), i.created_at DESC
      LIMIT 100`,
@@ -36,6 +37,7 @@ export async function recentComplaints(): Promise<Complaint[]> {
     const open = r.status !== 'CLOSED' && r.status !== 'RESOLVED';
     const resolveBy = dueAt(receivedAt, r.document?.expected_resolution_time);
     return {
+      ref: r.ref,
       buyer: r.bap_id,
       orderId: r.order_id,
       category: r.category,

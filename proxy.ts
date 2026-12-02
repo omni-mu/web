@@ -4,7 +4,7 @@ import { COOKIE, adminConfig, validSession } from '@/lib/admin-session';
 // Everything that reads or changes driver and delivery data sits behind the admin sign-in.
 // With no password configured it stays shut.
 export const config = {
-  matcher: ['/admin', '/admin/:path*', '/api/approve/:path*', '/api/earnings/:path*', '/api/settlements/:path*', '/api/overview'],
+  matcher: ['/admin', '/admin/:path*', '/api/approve/:path*', '/api/earnings/:path*', '/api/settlements/:path*', '/api/complaints/:path*', '/api/overview'],
 };
 
 export async function proxy(request: NextRequest) {
