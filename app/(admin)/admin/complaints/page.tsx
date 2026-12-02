@@ -1,3 +1,4 @@
+import { ArrowSquareOut } from '@phosphor-icons/react/ssr';
 import { PageHeader, Stat } from '@/components/page-header';
 import { recentComplaints } from '@/lib/complaints';
 import { ui } from '@/lib/ui';
@@ -26,7 +27,7 @@ export default async function ComplaintsPage() {
     <>
       <PageHeader
         title="Complaints"
-        actions={<a href={DESK} className={ui.buttonGhost}>Open complaints desk</a>}
+        actions={<a href={DESK} className={ui.buttonGhost}>Open complaints desk<ArrowSquareOut size={16} aria-hidden="true" /></a>}
       >
         Complaints that buyer apps send us about deliveries. To answer one, use the complaints desk.
       </PageHeader>

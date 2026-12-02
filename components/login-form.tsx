@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { postJson } from '@/lib/post-json';
 import { ui } from '@/lib/ui';
-import { AlertIcon } from './icons';
+import { WarningCircle } from '@phosphor-icons/react/ssr';
 
 export function LoginForm() {
   const [username, setUsername] = useState('');
@@ -42,7 +42,7 @@ export function LoginForm() {
       <div id="login-error" role="status" aria-live="polite" className="min-h-5">
         {error && (
           <p className={ui.error}>
-            <AlertIcon className="mt-0.5 size-4 shrink-0 fill-none stroke-current stroke-2" />
+            <WarningCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </p>
         )}

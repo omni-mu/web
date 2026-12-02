@@ -1,3 +1,4 @@
+import { DownloadSimple } from '@phosphor-icons/react/ssr';
 import { PageHeader, Stat } from '@/components/page-header';
 import { SettlementAction } from '@/components/settlement-action';
 import { settlementOverview } from '@/lib/settlements';
@@ -27,7 +28,7 @@ export default async function SettlementsPage() {
     <>
       <PageHeader
         title="Settlements"
-        actions={<a href="/api/settlements/csv" className={ui.buttonGhost}>Download CSV</a>}
+        actions={<a href="/api/settlements/csv" className={ui.buttonGhost}><DownloadSimple size={16} aria-hidden="true" />Download CSV</a>}
       >
         Money for finished deliveries. This page records payments you made or received; it does not move money. Omni keeps {feePercent}% of each fee and the rider gets the rest, paid the next day.
       </PageHeader>

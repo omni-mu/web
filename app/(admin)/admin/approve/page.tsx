@@ -1,25 +1,27 @@
-'use client';
-
-import { useState } from 'react';
-import { Approval, ApproveForm } from '@/components/approve-form';
+import { ApproveBoard } from '@/components/approve-board';
 import { PageHeader } from '@/components/page-header';
-import { RecentApprovals } from '@/components/recent-approvals';
-import { ui } from '@/lib/ui';
+import { driversToReview, recentlyApproved } from '@/lib/drivers';
 
-const MAX_RECENT = 5;
+export const dynamic = 'force-dynamic';
 
-export default function ApprovePage() {
-  const [approvals, setApprovals] = useState<Approval[]>([]);
+export default async function ApprovePage() {
+  let data;
+  try {
+    const [review, recent] = await Promise.all([driversToReview(), recentlyApproved()]);
+    data = { review, recent };
+  } catch {
+    return <PageHeader title="Approve drivers">The drivers could not be loaded. Try again in a minute.</PageHeader>;
+  }
+  const ready = data.review.filter(d => d.ready).length;
 
   return (
     <>
       <PageHeader title="Approve drivers">
-        Enter the email a driver signed up with. Their account is verified the moment you approve.
+        {ready === 0
+          ? 'No one is waiting for approval right now.'
+          : `${ready} ${ready === 1 ? 'driver has' : 'drivers have'} finished sign-up. Check their documents, then approve; they can go online straight away.`}
       </PageHeader>
-      <section className={`${ui.panel} max-w-xl`} aria-label="Approve a driver">
-        <ApproveForm onApproved={a => setApprovals(current => [a, ...current].slice(0, MAX_RECENT))} />
-        <RecentApprovals approvals={approvals} />
-      </section>
+      <ApproveBoard review={data.review} recent={data.recent} />
     </>
   );
 }

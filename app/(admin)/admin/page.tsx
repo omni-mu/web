@@ -28,7 +28,7 @@ export default async function DashboardPage() {
       </PageHeader>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Drivers not yet approved" value={String(c.drivers)} href="/admin/approve" />
+        <Stat label="Drivers ready to approve" value={String(c.drivers)} href="/admin/approve" />
         <Stat label="Open complaints" value={String(c.complaints)} note={c.overdue ? `${c.overdue} past the answer time` : undefined} tone={c.overdue ? 'warn' : undefined} href="/admin/complaints" />
         <Stat label="Owed to riders" value={`₹${money(owedToRiders)}`} note={`${c.riders} ${c.riders === 1 ? 'rider' : 'riders'}`} href="/admin/settlements" />
         <Stat label="Owed by buyer apps" value={`₹${money(owedByBuyers)}`} href="/admin/settlements" />

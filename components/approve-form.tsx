@@ -3,14 +3,13 @@
 import { FormEvent, useRef, useState } from 'react';
 import { postJson } from '@/lib/post-json';
 import { ui } from '@/lib/ui';
-import { AlertIcon, CheckIcon } from './icons';
+import { CheckCircle, WarningCircle } from '@phosphor-icons/react/ssr';
 
 export type Approval = { email: string; approvedAt: string };
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 const formatTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-const icon = 'mt-0.5 size-4 shrink-0 fill-none stroke-current stroke-2';
 
 export function ApproveForm({ onApproved }: { onApproved: (approval: Approval) => void }) {
   const [email, setEmail] = useState('');
@@ -66,13 +65,13 @@ export function ApproveForm({ onApproved }: { onApproved: (approval: Approval) =
       <div id="feedback" role="status" aria-live="polite" className="min-h-6">
         {status === 'success' && (
           <p className={ui.ok}>
-            <CheckIcon className={icon} />
+            <CheckCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
             <span><strong>{message}</strong> is verified and can go online.</span>
           </p>
         )}
         {hasError && (
           <p className={ui.error}>
-            <AlertIcon className={icon} />
+            <WarningCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
             <span>{message}</span>
           </p>
         )}
