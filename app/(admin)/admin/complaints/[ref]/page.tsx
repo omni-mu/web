@@ -2,7 +2,7 @@ import { ArrowLeft } from '@phosphor-icons/react/ssr';
 import { notFound } from 'next/navigation';
 import { ComplaintActions } from '@/components/complaint-actions';
 import { PageHeader } from '@/components/page-header';
-import { UUID, deskConfigured, desk } from '@/lib/complaints-api';
+import { UUID, desk } from '@/lib/complaints-api';
 import { ui } from '@/lib/ui';
 
 export const dynamic = 'force-dynamic';
@@ -22,17 +22,6 @@ export default async function ComplaintPage({ params }: { params: Promise<{ ref:
       All complaints
     </a>
   );
-
-  if (!deskConfigured()) {
-    return (
-      <>
-        {back}
-        <PageHeader title="Complaint">
-          The complaints desk is not connected yet. Set <code>LOGISTICS_ADMIN_TOKEN</code> in the web project&apos;s environment, then redeploy.
-        </PageHeader>
-      </>
-    );
-  }
 
   const result = await desk(`/${ref}`);
   if (result.status === 404) notFound();
